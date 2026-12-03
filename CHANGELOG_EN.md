@@ -1,7 +1,7 @@
 # CHANGELOG — Releases and engineering record
 
 > This file records each release's user-visible changes and protocol/engineering root causes. Current behavior is
-> specified in `ARCHITECTURE.md`; read it when investigating why something is the way it is today. The Chinese
+> specified in `docs/ARCHITECTURE.md`; read it when investigating why something is the way it is today. The Chinese
 > version is authoritative; keep both in sync in the same commit.
 >
 > New entries go at the top; keep each entry within about 8 lines. Record only changes to behavior, protocol, or
@@ -95,7 +95,7 @@
 
 ### Comments and docs
 - Corrected two stale claims in `follow.rs` ("no session-appeared notification", "follow the newest conversation").
-- `ARCHITECTURE.md` documents `sessions/changed` and the list-refresh rules; `AGENTS.md` lists the new markers.
+- `docs/ARCHITECTURE.md` documents `sessions/changed` and the list-refresh rules; `docs/observability.md` lists the new markers.
 
 ## 0.1.9 (2026-10-22)
 
@@ -358,7 +358,7 @@
 - Approval authority is decided by `visible && hasFocus`; the panel claims only the currently attached
   conversation; claiming uses `prepend` for exclusivity.
 - Questions gained single-choice, multi-choice, and free-text controls, and `CAPABILITIES` added `question`; the
-  answer shape and limits are in the root `ARCHITECTURE.md`.
+  answer shape and limits are in `docs/ARCHITECTURE.md`.
 - `interaction/hint` only means "this request was not handed to the panel"; `panel/lifecycle` lets the tray
   restart or stop itself.
 

@@ -1,7 +1,7 @@
 # dsh-quorfloat — 产品与架构规范
 
 > 本文描述**当前系统是什么、必须满足哪些约束**。
-> 开发操作见 `AGENTS.md`；版本与工程记录见 `CHANGELOG.md`；安装与使用见 `README.md`。
+> 开发约束见 `../AGENTS.md`；文档索引见 `README.md`；版本与工程记录见 `../CHANGELOG.md`；安装与使用见 `../README.md`。
 >
 > 本文不复制会漂移的数值：版本以根 `package.json` 与 `quorfloat/Cargo.toml` 为准，界面令牌以
 > `quorfloat/frontend/src/styles/tokens.css` 为准，测试数量以测试命令的输出为准。
@@ -810,6 +810,10 @@ Rust target。普通安装用户不需要本地编译。
 
 | 文档 | 用途 |
 |---|---|
-| `AGENTS.md` | 开发操作：命令、纪律、观测面、编码约定 |
-| `CHANGELOG.md` / `CHANGELOG_EN.md` | 版本与工程根因（中/英） |
-| `README.md` / `README_EN.md` | 安装、更新与基本使用（中/英） |
+| `../AGENTS.md` | agent 执行约束 |
+| `README.md` | 文档索引与归属 |
+| `development.md` | 构建、测试、dev、CI、发布命令 |
+| `observability.md` | marker、诊断入口、环境变量 |
+| `conventions.md` | 前端、Rust、协议、平台的实现约定 |
+| `../CHANGELOG.md` / `../CHANGELOG_EN.md` | 版本与工程根因（中/英） |
+| `../README.md` / `../README.zh.md` | 安装、更新与基本使用（英/中） |

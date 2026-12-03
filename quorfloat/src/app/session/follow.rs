@@ -1348,7 +1348,7 @@ impl Follow {
     /// shows. The pin is cleared **silently** (marker only): the user performed the archive, the
     /// row disappears from the picker, and the panel deliberately adds no copy for a state the
     /// Harness window owns. That is the one documented exception to "pin cleanup must be
-    /// explainable"; `ARCHITECTURE.md` §5.1 and §5.7 record it.
+    /// explainable"; `docs/ARCHITECTURE.md` §5.1 and §5.7 record it.
     ///
     /// @param ids - the complete archive set the frame carried.
     /// @param sink - where the marker goes.

@@ -1,177 +1,185 @@
 # dsh-quorfloat
 
-简体中文 | [English](README_EN.md)
+English | [简体中文](README.zh.md)
 
 [![npm](https://img.shields.io/npm/v/dsh-quorfloat?label=npm&color=cb3837)](https://www.npmjs.com/package/dsh-quorfloat)
 [![downloads](https://img.shields.io/npm/dm/dsh-quorfloat?label=downloads&color=blue)](https://www.npmjs.com/package/dsh-quorfloat)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Web-lightgrey)](#安装)
+[![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Web-lightgrey)](#installation)
 
-DeepSeek Harness 的桌面悬浮窗会话插件。通过全局快捷键呼出面板，在使用其他应用时也能向 Harness 提问、继续已有会话、查看回答和处理审批。
+A floating desktop chat plugin for DeepSeek Harness. Bring up the panel with a global keyboard shortcut to ask Harness questions, continue existing sessions, read responses, and handle approvals while using other applications.
 
-面板使用 Harness 的工作区、会话、模型和权限设置，对话执行与历史记录仍由 Harness 管理。离线发布包自带宿主插件和面板程序；通过 npm 安装时，包管理器会自动获取当前平台的面板程序。两种方式均无需自行编译。
+The panel uses Harness's workspaces, sessions, models, and permission settings. Harness manages conversation execution and history. Offline releases include both the host plugin and the panel application; when installing via npm, the package manager automatically downloads the panel application for your platform. Neither installation method requires compiling anything yourself.
 
-## 界面预览
+## Interface Preview
 
 <table>
   <tr>
-    <td><img src="assets/quorfloat-new-session.png" alt="新会话页面"></td>
-    <td><img src="assets/quorfloat-new-session-dark.png" alt="新会话页面"></td>
+    <td><img src="assets/quorfloat-new-session-en.png" alt="New-session page"></td>
+    <td><img src="assets/quorfloat-new-session-dark-en.png" alt="New-session page"></td>
   </tr>
 </table>
 
-## 功能
+## Features
 
-- **随时呼出**：全局快捷键显示或收起悬浮窗；支持拖动并记住窗口位置，可设置失焦后保持展开。
-- **工作区与会话切换**：浏览当前工作区的已有会话，选择其他工作区开始新对话，也可浏览未分组会话。
-- **固定常用入口**：固定会话后，下次呼出继续该会话；在新会话状态下，可固定工作区作为默认创建位置。
-- **完整对话阅读**：支持 Markdown、代码块和表格；工作过程可展开或折叠，回答可复制。长会话支持加载更早内容，并保持当前阅读位置。
-- **会话控制**：发送消息、停止生成，选择 Harness 提供的模型、推理档位和权限预设，查看可用的会话统计。
-- **审批与追问**：在面板中处理当前会话的工具审批和问题，无需切回 Harness 主窗口。
-- **外观与语言**：支持浅色、深色及跟随系统主题，中英文界面，自定义呼出快捷键；设置自动保存。
-- **诊断日志**：设置页可把当前状态、最近宿主事件和侧车 stderr 写入 `~/.dsh-quorfloat/logs/`，并显示文件路径。
+- **Open anytime**: Show or hide the floating window with a global shortcut. Drag it to reposition it, have its position remembered, and optionally keep it open when it loses focus.
+- **Switch workspaces and sessions**: Browse existing sessions in the current workspace, choose another workspace to start a new conversation, or browse ungrouped sessions.
+- **Pin frequent destinations**: Pin a session to resume it the next time you open the panel. While in the new-session state, pin a workspace as the default location for new sessions.
+- **Read full conversations**: Supports Markdown, code blocks, and tables. Expand or collapse the work process and copy responses. Load earlier content in long sessions while keeping your current reading position.
+- **Control sessions**: Send messages, stop generation, select models, reasoning levels, and permission presets provided by Harness, and view available session statistics.
+- **Approvals and follow-up questions**: Handle tool approvals and questions for the current session directly in the panel, without switching back to the main Harness window.
+- **Appearance and language**: Light, dark, and system themes; Chinese and English interfaces; customizable global shortcut. Settings are saved automatically.
+- **Diagnostics log**: From the settings page, write the current state, recent host events, and sidecar stderr to `~/.dsh-quorfloat/logs/` and show the file path.
 
-## 安装
+## Installation
 
-### 准备
+### Prerequisites
 
-安装 DeepSeek Harness。使用浏览器 WebUI 时，还需确保终端可以运行 `dsh` 命令。
+Install DeepSeek Harness. If you use the browser WebUI, also make sure the `dsh` command is available in your terminal.
 
-npm 主包名为 **`dsh-quorfloat`**，只需安装这个主包，平台依赖会自动安装。
+The main npm package is **`dsh-quorfloat`**. Install only this package; platform dependencies are installed automatically.
 
-离线安装请下载当前版本对应操作系统的自包含 tgz，例如：
+For offline installation, download the self-contained tgz for your operating system and the current release, for example:
 
-- **macOS**：`dsh-quorfloat-<version>-darwin.tgz`，同时支持 Apple Silicon 和 Intel。
-- **Windows**：`dsh-quorfloat-<version>-win32.tgz`，选择适用于当前机器架构的发布包。
+- **macOS**: `dsh-quorfloat-<version>-darwin.tgz`, supporting both Apple Silicon and Intel.
+- **Windows**: `dsh-quorfloat-<version>-win32.tgz`. Choose the release package that matches your machine's architecture.
 
-下方示例中的 `<version>` 是占位符，请替换为下载文件或待安装版本的实际版本号。
+In the examples below, `<version>` is a placeholder. Replace it with the actual version of the downloaded file or the version you want to install.
 
-### 浏览器 WebUI
+### Browser WebUI
 
-先停止正在运行的 `dsh web` 服务。以下命令安装到 `web` profile；若使用自定义 profile，将 `web` 替换为自己的 profile 名称，并用相同 profile 启动 Harness。
+First, stop the running `dsh web` service. The commands below install into the `web` profile. If you use a custom profile, replace `web` with your profile name and start Harness with the same profile.
 
-远程访问 WebUI 时只能安装和查看插件状态；悬浮窗运行在 DSH 主机上，不会出现在浏览器所在的机器。
+When accessed remotely, the WebUI can install the plugin and show its status, but the floating window runs on the DSH host and does not appear on the browser's machine.
 
-#### npm 安装
+#### npm installation
 
-联网安装最新版本：
+Install the latest version with an internet connection:
 
 ```bash
 dsh plugin --profile web add dsh-quorfloat
 dsh web
 ```
 
-如需固定版本，使用 `dsh-quorfloat@<version>` 替换包名。
+To install a specific version, replace the package name with `dsh-quorfloat@<version>`.
 
-#### 离线安装（tgz）
+#### Offline installation (tgz)
 
-使用本地 tgz 的**绝对路径**安装，无需解压。macOS 示例：
+Install using the **absolute path** to the local tgz. No extraction is needed. On macOS:
 
 ```bash
-dsh plugin --profile web add "/绝对路径/dsh-quorfloat-<version>-darwin.tgz"
+dsh plugin --profile web add "/absolute/path/dsh-quorfloat-<version>-darwin.tgz"
 dsh web
 ```
 
-Windows 示例：
+On Windows:
 
 ```powershell
 dsh plugin --profile web add "C:/Downloads/dsh-quorfloat-<version>-win32.tgz"
 dsh web
 ```
 
-路径包含空格时保留外层引号。
+Keep the surrounding quotation marks if the path contains spaces.
 
-### Harness 官方桌面版
+### Official Harness Desktop App
 
-先启动桌面应用，在左侧栏打开“插件”，点击“添加插件”。
+Launch the desktop app, open “Plugins” in the left sidebar, and click “Add Plugin”.
 
-#### npm 安装
+#### npm installation
 
-1. 点击左侧栏 “插件” -> "添加插件"，在添加插件弹窗输入 **`dsh-quorfloat`**，或指定版本 **`dsh-quorfloat@<version>`**。
-2. 点击安装；若出现启用提示，按提示启用插件。包管理器会自动安装当前平台的面板程序。
-3. 完全退出并重新启动 Harness 桌面应用。
+1. Click “Plugins” → “Add Plugin” in the left sidebar. Enter **`dsh-quorfloat`** in the Add Plugin dialog, or **`dsh-quorfloat@<version>`** for a specific version.
+2. Click Install. If prompted to enable the plugin, follow the prompt. The package manager automatically installs the panel application for your platform.
+3. Fully quit and restart the Harness desktop app.
 
-#### 离线安装（tgz）
+#### Offline installation (tgz)
 
-1. 下载当前操作系统对应的自包含 tgz，无需解压。
-2. 在添加插件弹窗输入 tgz 的**绝对路径**，例如 macOS 的 `/绝对路径/dsh-quorfloat-<version>-darwin.tgz`，或 Windows 的 `C:/Downloads/dsh-quorfloat-<version>-win32.tgz`。
-3. 点击安装；若出现启用提示，按提示启用插件。
-4. 完全退出并重新启动 Harness 桌面应用。
+1. Download the self-contained tgz for your operating system. No extraction is needed.
+2. Enter the tgz's **absolute path** in the Add Plugin dialog, such as `/absolute/path/dsh-quorfloat-<version>-darwin.tgz` on macOS or `C:/Downloads/dsh-quorfloat-<version>-win32.tgz` on Windows.
+3. Click Install. If prompted to enable the plugin, follow the prompt.
+4. Fully quit and restart the Harness desktop app.
 
-**安装或更新后需要重启 Harness 本体。** 仅关闭悬浮窗、关闭桌面窗口或刷新 WebUI 页面不足以重新加载宿主插件。
+**Restart Harness itself after installing or updating the plugin.** Closing only the floating panel, closing the desktop window, or refreshing the WebUI page is insufficient to reload the host plugin.
 
-## 开始使用
+## Getting Started
 
-默认快捷键为 **Alt + Space**，macOS 上对应 **Option + Space**。按下后呼出面板，再次按下可收起；也可通过菜单栏或系统托盘入口显示、隐藏或重置窗口位置。
+The default shortcut is **Alt + Space**, or **Option + Space** on macOS. Press it to open the panel, and press it again to hide it. You can also use the menu bar or system tray entry to show, hide, or reset the panel position.
 
-在输入框中输入消息，按 **Enter** 发送，**Shift + Enter** 换行。生成过程中可以停止生成。按 **Esc** 会优先关闭已打开的菜单或返回对话页；若已在对话页且没有打开菜单，则收起面板。收起面板不会停止正在执行的会话。
+Type a message in the input box and press **Enter** to send it, or **Shift + Enter** to insert a line break. You can stop generation while it is in progress. **Esc** first closes an open menu or returns to the conversation page. If you are already on the conversation page with no menu open, it hides the panel. Hiding the panel does not stop a running session.
 
-点击顶部工作区或会话名称打开选择器：
+Click the workspace or session name at the top to open its selector:
 
-- **开始新对话**：选择真实工作区，在会话菜单中选择“新会话”。会话会在首次发送消息时创建。
-- **继续已有会话**：从会话列表中选择要继续的对话。
-- **下次继续同一会话**：点击会话旁的固定按钮。没有固定会话时，下次呼出默认进入新会话状态。
-- **设置默认工作区**：在新会话状态下，点击工作区旁的固定按钮。
-- **浏览未分组**：选择“未分组”查看没有工作区归属的已有会话。该入口不能固定，且不提供“新会话”选项。
+- **Start a new conversation**: Select an actual workspace, then choose “New session” from the session menu. The session is created when you send the first message.
+- **Continue an existing session**: Select the conversation you want to resume from the session list.
+- **Resume the same session next time**: Click the pin button beside the session. Without a pinned session, the panel defaults to the new-session state the next time it opens.
+- **Set a default workspace**: While in the new-session state, click the pin button beside a workspace.
+- **Browse ungrouped sessions**: Select “Ungrouped” to view existing sessions that do not belong to a workspace. This entry cannot be pinned and does not offer a “New session” option.
 
-点击齿轮进入设置，可调整主题、界面语言、快捷键和“失焦时保持展开”。默认快捷键若与其他应用冲突，可从菜单栏或系统托盘打开面板后更换。
+Click the gear icon to adjust the theme, interface language, shortcut, and “Keep open when unfocused” setting. If the default shortcut conflicts with another application, open the panel from the menu bar or system tray and change it in Settings.
 
-在 Harness 的“设置 → 内置插件 → dsh-quorfloat”页可点击“导出诊断日志”，把当前状态、最近宿主事件和侧车 stderr 写入 DSH 主机上的 `~/.dsh-quorfloat/logs/`，页面会显示文件路径。
+In Harness, open “Settings → Built-in plugins → dsh-quorfloat” and click “Export diagnostics log”. The current state, recent host events, and sidecar stderr are written to `~/.dsh-quorfloat/logs/` on the DSH host, and the page shows the file path.
 
-## 从源码构建
+## Building from Source
 
-### 构建环境
+### Build Environment
 
-- **Node.js 与 npm**：建议使用 Node.js 22 或更新版本，并确保 `node`、`npm` 在 PATH 中。
-- **Rust**：使用 rustup 安装 Rust 1.88 或更新版本，并确保 `cargo`、`rustc` 在 PATH 中。
-- **macOS**：安装 Xcode Command Line Tools，提供 SDK、链接器和 `lipo`。默认发布构建包含 Apple Silicon 与 Intel 两种架构。
-- **Windows**：安装 Visual Studio Build Tools，勾选“使用 C++ 的桌面开发”，包含 MSVC 和 Windows SDK；使用 MSVC Rust 工具链，并安装 WebView2 Runtime。当前 npm 平台包面向 Windows x64。
+- **Node.js and npm**: Node.js 22 or newer is recommended. Make sure `node` and `npm` are on PATH.
+- **Rust**: Install Rust 1.88 or newer with rustup. Make sure `cargo` and `rustc` are on PATH.
+- **macOS**: Install Xcode Command Line Tools for the SDK, linker, and `lipo`. Release builds include both Apple Silicon and Intel architectures by default.
+- **Windows**: Install Visual Studio Build Tools with the “Desktop development with C++” workload, including MSVC and the Windows SDK. Use the MSVC Rust toolchain and install the WebView2 Runtime. The current npm platform package targets Windows x64.
 
-平台依赖的安装步骤可参考 [Tauri 环境准备文档](https://v2.tauri.app/start/prerequisites/)。当前发布脚本支持 macOS 和 Windows；请在对应系统上构建对应平台的产物。
+See the [Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/) for platform dependency setup. The release scripts currently support macOS and Windows. Build each platform's artifacts on that operating system.
 
-### 准备源码与依赖
+### Prepare the Source and Dependencies
 
-下载并解压项目源码，在终端进入项目根目录。首次构建先安装前端依赖：
+Download and extract the project source, then open a terminal in the project root. Before your first build, install the frontend dependencies:
 
 ```bash
 npm run frontend:install
 ```
 
-宿主插件的 TypeScript 工具链会在构建时自动安装到 `.tooling/`，Rust 依赖由 Cargo 自动获取，因此首次构建需要联网。
+The build automatically installs the host plugin's TypeScript toolchain into `.tooling/`, and Cargo downloads Rust dependencies. Your first build therefore requires an internet connection.
 
-macOS 默认构建通用二进制，需提前安装两个 Rust target：
+The default macOS build produces a universal binary. Install both Rust targets beforehand:
 
 ```bash
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
 ```
 
-### 构建离线安装包
+### Build an Offline Installation Package
 
-在项目根目录执行：
+Run from the project root:
 
 ```bash
 npm run build
 ```
 
-该命令依次编译宿主插件、面板前端与 release 悬浮窗，然后组装 bundle 并自动执行 npm 打包，无需再手动运行 `npm pack`。
+This command compiles the host plugin, panel frontend, and release sidecar in order, then assembles the bundle and automatically packs it with npm. There is no need to run `npm pack` manually.
 
-产物位于 `bundles/`，路径中的 `<version>` 为源码声明的版本号：
+Outputs are placed in `bundles/`. In these paths, `<version>` is the version declared by the source:
 
-| 平台 | bundle 目录 | 离线安装包 |
+| Platform | Bundle directory | Offline installation package |
 |---|---|---|
 | macOS | `bundles/dsh-quorfloat-<version>-darwin/` | `bundles/dsh-quorfloat-<version>-darwin.tgz` |
 | Windows | `bundles/dsh-quorfloat-<version>-win32/` | `bundles/dsh-quorfloat-<version>-win32.tgz` |
 
-macOS 产物通过 `lipo` 合并为双架构二进制；Windows 离线包默认采用当前 Rust 工具链的宿主架构。使用新生成的 tgz，按上方安装方式安装后重启 Harness。
+The macOS binary combines both architectures using `lipo`. The Windows offline package defaults to the host architecture of the current Rust toolchain. Install the newly generated tgz using the instructions above, then restart Harness.
 
-### 本地开发构建
+### Build Packages for npm Publishing
+
+```bash
+npm run build:npm
+```
+
+Outputs are placed in `bundles/npm/<version>/`, containing the main package directory `dsh-quorfloat/`, the current platform dependency directory, and their respective tgz files. The dependency directory is `azetus-dsh-quorfloat-darwin/` on macOS or `azetus-dsh-quorfloat-win32-x64/` on Windows. This command only builds and packs; it does not publish. Build the two platform dependencies separately on their corresponding operating systems.
+
+### Local Development Build
 
 ```bash
 npm run build:local
 ```
 
-该命令构建宿主插件、面板前端和当前机器的 debug 悬浮窗，不生成发布 tgz。宿主产物位于 `lib/`，前端产物位于 `quorfloat/frontend/dist/`，悬浮窗位于 `quorfloat/target/debug/dsh-quorfloat`（Windows 为 `dsh-quorfloat.exe`）。也可分别使用 `build:plugin`、`build:frontend`、`build:sidecar`；其中 `build:sidecar` 会先构建前端，再编译悬浮窗。
+This command builds the host plugin, panel frontend, and debug sidecar for the current machine without producing a release tgz. Host artifacts are placed in `lib/`, frontend assets in `quorfloat/frontend/dist/`, and the sidecar at `quorfloat/target/debug/dsh-quorfloat` (`dsh-quorfloat.exe` on Windows). You can also use `build:plugin`, `build:frontend`, and `build:sidecar` separately. `build:sidecar` builds the frontend before compiling the sidecar.
 
-`npm run dev` 默认先构建宿主插件、面板前端和当前机器的 debug 悬浮窗，再启动隔离的 DSH；`--release` 改用 release 悬浮窗，`--no-build` 跳过三者并直接使用已有二进制。它没有热重载，改代码后需要重启。
+`npm run dev` rebuilds the host plugin, panel frontend, and debug sidecar for the current machine by default, then starts an isolated DSH. `--release` uses the release sidecar; `--no-build` skips all three builds and requires an existing binary. There is no hot reload, so restart after changing code.
 
-发布版本取自根目录 `package.json` 与 `quorfloat/Cargo.toml`，两处版本号必须一致，否则发布构建会在编译前拒绝继续。
+The release version comes from the root `package.json` and `quorfloat/Cargo.toml`. Their version numbers must match; otherwise, the release build stops before compilation.

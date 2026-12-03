@@ -1,6 +1,6 @@
 # CHANGELOG — 版本与工程记录
 
-> 本文记录每个版本的用户可见变化、协议/工程根因。当前行为规范见 `ARCHITECTURE.md`；
+> 本文记录每个版本的用户可见变化、协议/工程根因。当前行为规范见 `docs/ARCHITECTURE.md`；
 > 排查“为什么现在是这样做”时阅读本文。英文版见 `CHANGELOG_EN.md`；中文为准，两份在同一提交内同步。
 >
 > 新条目加在最上面；每条尽量控制在 8 行以内。只记录改变行为、协议或发布的事；日常小修并入
@@ -78,7 +78,7 @@
 
 ### 注释与文档
 - 修正 `follow.rs` 两处过期说明（“没有会话出现通知”“跟随最近会话”）。
-- `ARCHITECTURE.md` 增补 `sessions/changed` 与列表刷新规则；`AGENTS.md` 增加对应 marker 行。
+- `docs/ARCHITECTURE.md` 增补 `sessions/changed` 与列表刷新规则；`docs/observability.md` 增加对应 marker 行。
 
 ## 0.1.9（2026-10-22）
 
@@ -279,7 +279,7 @@
 - 会话策略从“跟随最近更新”改为“唯一 pin 或新会话态”；pin 是下次呼出打开哪个，工作区是它的投影。
 - 新会话工作区按 P0–P4 阶梯；首次提交才创建。
 - 审批归属按 `visible && hasFocus` 判定；面板只认领当前 attach 的会话；领取用 `prepend` 排他。
-- 追问补上单选/多选/自由文本控件，`CAPABILITIES` 加入 `question`；答案形状与边界见根目录 `ARCHITECTURE.md`。
+- 追问补上单选/多选/自由文本控件，`CAPABILITIES` 加入 `question`；答案形状与边界见 `docs/ARCHITECTURE.md`。
 - `interaction/hint` 只表示“没有交给面板”；`panel/lifecycle` 让托盘能重启/停止自己。
 
 ### Tauri 与 React 迁移

@@ -6,7 +6,7 @@ The native floating window for dsh-quorfloat, built with **Rust + Tauri 2**. It 
 
 The host plugin inside Harness starts this sidecar, which communicates through NDJSON JSON-RPC over stdin/stdout. It manages the floating window, global shortcuts, menu bar or system tray, saved window position and preferences, and supplies session state to the frontend while forwarding user actions. Harness manages session execution and history; the sidecar does not run an agent independently.
 
-Release builds embed frontend assets in the binary, so no separate frontend server is needed. The interface uses system fonts and does not bundle font files. Users can install the plugin by following the [project README](../README_EN.md).
+Release builds embed frontend assets in the binary, so no separate frontend server is needed. The interface uses system fonts and does not bundle font files. Users can install the plugin by following the [project README](../README.md).
 
 ## Rust Dependencies
 

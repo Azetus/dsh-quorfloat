@@ -23,7 +23,7 @@ export function packageStem(name) {
 
 /** Ship readable local documentation; npm's web README uses repository URLs. */
 export function stageReadmeResources(directory, { npm = false } = {}) {
-  for (const entry of ['README.md', 'README_EN.md', 'LICENSE', 'assets']) {
+  for (const entry of ['README.md', 'README.zh.md', 'LICENSE', 'assets']) {
     cpSync(join(ROOT, entry), join(directory, entry), {
       recursive: true, force: true, filter: path => !isBundleJunk(path),
     })
@@ -33,10 +33,10 @@ export function stageReadmeResources(directory, { npm = false } = {}) {
   const repository = MANIFEST.repository.url.replace(/^git\+/u, '').replace(/\.git$/u, '')
   const ref = encodeURIComponent(process.env.GITHUB_SHA || 'HEAD')
   const raw = `https://raw.githubusercontent.com${new URL(repository).pathname}/${ref}`
-  for (const entry of ['README.md', 'README_EN.md']) {
+  for (const entry of ['README.md', 'README.zh.md']) {
     const path = join(directory, entry)
     const text = readFileSync(path, 'utf8')
-      .replace(/\]\((README(?:_EN)?\.md)\)/gu,
+      .replace(/\]\((README(?:\.zh)?\.md)\)/gu,
         (_match, file) => `](${repository}/blob/${ref}/${file})`)
       .replace(/(<img\b[^>]*\bsrc=")(assets\/[^"<>]+)(")/gu,
         (_match, prefix, file, suffix) => `${prefix}${raw}/${file}${suffix}`)
