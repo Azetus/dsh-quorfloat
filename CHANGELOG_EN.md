@@ -13,7 +13,7 @@
 
 | Version | Date | Theme |
 |---|---|---|
-| 0.1.12 | YYYY-MM-DD | Withdraw claimed approvals/questions on sidecar exit |
+| 0.2.0 | 2026-12-03 | Withdraw claimed approvals/questions on sidecar exit |
 | 0.1.11 | 2026-11-22 | Structured panel copy, long-content transport, and shortcut fixes |
 | 0.1.10 | 2026-11-06 | Event-driven session list, archived-conversation alignment, and 30-second reconcile |
 | 0.1.9 | 2026-10-22 | Diagnostics readability, tray window-position reset |
@@ -30,7 +30,7 @@
 
 > Versions before 0.1.3 were not published to npm and had no GitHub Release; they are local/offline build records.
 
-## 0.1.12 (YYYY-MM-DD)
+## 0.2.0 (2026-12-03)
 
 ### Approvals and questions
 - When the sidecar exits or gives up restarting, the host now withdraws every claimed but unanswered
