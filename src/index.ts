@@ -401,6 +401,15 @@ export function createPlugin(overrides: PluginOverrides = {}) {
         // failures are escalated so no log level can hide them.
         onEvent: event => {
           diagnosticLogs.record(event)
+          // A claimed interaction is invisible to the Harness window, so a dead panel
+          // cannot leave it waiting for the claim deadline. Withdraw immediately: an
+          // approval fails closed as `cancelled`; a question is handed to the next
+          // answerer by its existing withdrawal path.
+          if (event.kind === 'exit') {
+            activation.interactions?.abortAll('quorfloat exited')
+          } else if (event.kind === 'restart-given-up') {
+            activation.interactions?.abortAll('quorfloat restart gave up')
+          }
           reportSupervisorEvent(event, log)
           // A completed handshake is the one moment a started channel exists, so it is the
           // moment the workspace and session streams can actually reach the peer — and a fresh

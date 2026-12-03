@@ -61,7 +61,7 @@ const PANEL_DECIDES = { authority: 'panel', reason: 'harness-not-visible', fresh
 const PANEL_ANSWERS = kind => kind === 'approval'
 
 /** Build interactions with a captured notification log. */
-function build() {
+function build({ canAnswer = PANEL_ANSWERS, deadlineMs } = {}) {
   const ctx = fakeContext()
   const notifications = []
   const interactions = new Interactions({
@@ -69,12 +69,12 @@ function build() {
     ownedSessionIds: () => ['session-owned'],
     panelSession: () => 'session-owned',
     authority: () => PANEL_DECIDES,
-    canAnswer: PANEL_ANSWERS,
+    canAnswer,
     notify: async (method, params) => {
       notifications.push({ method, params })
     },
     log: recordingLogger(),
-  })
+  }, deadlineMs === undefined ? {} : { deadlineMs })
   interactions.register()
   return { ctx, interactions, notifications }
 }
@@ -93,4 +93,36 @@ test('the answer shape the panel writes is the one the host validates', async ()
     accepted: true,
   })
   assert.equal(await pending, 'allowed-once')
+})
+
+
+test('a peer exit withdraws a claimed approval immediately', async () => {
+  const { ctx, interactions } = build()
+  const pending = ctx.dispatch(
+    'approval/request',
+    { agent: { id: 'session-owned' }, toolName: 'bash' },
+    next,
+  )
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(interactions.describe().pending.length, 1, 'the approval is claimed')
+
+  interactions.abortAll('quorfloat exited')
+  assert.equal(await pending, 'cancelled', 'the approval fails closed instead of waiting for the deadline')
+  assert.deepEqual(interactions.describe().pending, [], 'the pending claim is gone')
+  assert.equal(interactions.describe().counters.aborted, 1)
+})
+
+test('a peer exit hands a claimed question to the next answerer', async () => {
+  const { ctx, interactions } = build({ canAnswer: () => true })
+  const pending = ctx.dispatch(
+    'user-questions/request',
+    { agent: { id: 'session-owned' }, questions: [{ id: 'q1', question: 'Continue?' }] },
+    next,
+  )
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(interactions.describe().pending.length, 1, 'the question is claimed')
+
+  interactions.abortAll('quorfloat exited')
+  assert.equal(await pending, delegated, 'the question is delegated instead of hanging')
+  assert.deepEqual(interactions.describe().pending, [], 'the pending claim is gone')
 })
