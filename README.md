@@ -1,6 +1,11 @@
 # dsh-quorfloat
 
-简体中文 | [English](README_EN.md) | [npm](https://www.npmjs.com/package/dsh-quorfloat)
+简体中文 | [English](README_EN.md)
+
+[![npm](https://img.shields.io/npm/v/dsh-quorfloat?label=npm&color=cb3837)](https://www.npmjs.com/package/dsh-quorfloat)
+[![downloads](https://img.shields.io/npm/dm/dsh-quorfloat?label=downloads&color=blue)](https://www.npmjs.com/package/dsh-quorfloat)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Web-lightgrey)](#安装)
 
 DeepSeek Harness 的桌面悬浮窗会话插件。通过全局快捷键呼出面板，在使用其他应用时也能向 Harness 提问、继续已有会话、查看回答和处理审批。
 

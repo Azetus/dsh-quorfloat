@@ -1,6 +1,11 @@
 # dsh-quorfloat
 
-[简体中文](README.md) | English | [npm](https://www.npmjs.com/package/dsh-quorfloat)
+[简体中文](README.md) | English
+
+[![npm](https://img.shields.io/npm/v/dsh-quorfloat?label=npm&color=cb3837)](https://www.npmjs.com/package/dsh-quorfloat)
+[![downloads](https://img.shields.io/npm/dm/dsh-quorfloat?label=downloads&color=blue)](https://www.npmjs.com/package/dsh-quorfloat)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Web-lightgrey)](#installation)
 
 A floating desktop chat plugin for DeepSeek Harness. Bring up the panel with a global keyboard shortcut to ask Harness questions, continue existing sessions, read responses, and handle approvals while using other applications.
 
