@@ -118,6 +118,39 @@ jobs:
         timeout-minutes: 20
         run: npm run ci:test
 
+  release-assets:
+    name: Attach offline packages to Release
+    needs: [version, build]
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download offline packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: offline-*-${{ needs.version.outputs.version }}
+          path: .release-assets
+          merge-multiple: true
+
+      - name: Upload offline packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(.release-assets/*.tgz)
+          if [ "${#files[@]}" -ne 2 ]; then
+            echo "expected 2 offline packages, found ${#files[@]}" >&2
+            ls -la .release-assets >&2
+            exit 1
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
+
   stage:
     name: Stage npm packages for approval
     needs: [version, build]
