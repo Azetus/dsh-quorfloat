@@ -180,4 +180,6 @@ npm run build:local
 
 This command builds the host plugin, panel frontend, and debug sidecar for the current machine without producing a release tgz. Host artifacts are placed in `lib/`, frontend assets in `quorfloat/frontend/dist/`, and the sidecar at `quorfloat/target/debug/dsh-quorfloat` (`dsh-quorfloat.exe` on Windows). You can also use `build:plugin`, `build:frontend`, and `build:sidecar` separately. `build:sidecar` builds the frontend before compiling the sidecar.
 
+`npm run dev` rebuilds the host plugin, panel frontend, and debug sidecar for the current machine by default, then starts an isolated DSH. `--release` uses the release sidecar; `--no-build` skips all three builds and requires an existing binary. There is no hot reload, so restart after changing code.
+
 The release version comes from the root `package.json` and `quorfloat/Cargo.toml`. Their version numbers must match; otherwise, the release build stops before compilation.

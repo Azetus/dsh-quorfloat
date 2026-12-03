@@ -37,6 +37,10 @@
   approval/question immediately instead of waiting for the 10-minute claim deadline. An approval fails
   closed as `cancelled`; a question is handed to the next answerer.
 
+### Composer recovery
+- A refused send now writes its text back even while the focused composer is empty, so pressing Enter
+  again retries it; the text no longer lives only in the internal draft.
+
 ## 0.1.11 (2026-11-22)
 
 ### Panel copy and language

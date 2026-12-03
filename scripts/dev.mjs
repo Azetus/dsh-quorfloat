@@ -32,14 +32,13 @@
  *   `dsh-quorfloat` from a platform package or a release build; here it is pinned to
  *   a copy of this checkout's build, so the plugin and sidecar always match.
  *
- * ## What it does not do
+ * ## Builds and restart
  *
- * No hot reload. HMR replaces modules in Node's loader cache, and it matches
- * changed files against the module URLs that were loaded — which for a staged copy
- * are inside the throwaway home. Re-staging on every build was tried and did not
- * produce a reload, so the option was removed rather than left in place looking
- * like it worked. **The loop is: `npm run build:local`, then restart.** Startup is a
- * couple of seconds.
+ * By default it rebuilds the host plugin, the frontend (embedded by Cargo), and the
+ * chosen Rust sidecar (debug, or release with `--release`) before staging. `--no-build`
+ * skips all three and requires the chosen binary to exist. There is still no hot reload:
+ * HMR matches changed files against module URLs loaded from the staged copy, so the loop
+ * is: change, restart. Startup is a couple of seconds.
  *
  * ## Cross-platform without a shell
  *
@@ -192,15 +191,15 @@ Options:
   --dsh-home <path>  where to read model credentials from
                      (default: ${join(homedir(), '.dsh')})
   --release          build and run the release Rust sidecar (default: debug)
-  --no-build         skip both JS and Rust builds; require the chosen Rust binary
+  --no-build         skip plugin/frontend/Rust builds; require the chosen binary
   --open             let dsh open a browser (default: do not)
   --empty-workspaces start with no workspace registry and no carried-over session
                      history, so the panel asks the host to create the Harness's
                      default workspace under ${DEV_DOCUMENTS_PATH}
   -h, --help         this text
 
-Staged into ${DEV_HOME}, rebuilt on every run except for sessions/, which is
-carried over so a previous run stays readable. The plugin is staged from the
+Staged into ${DEV_HOME}. The plugin, frontend, and sidecar are rebuilt by default,
+except for sessions/, which is carried over so a previous run stays readable. The plugin is staged from the
 manifest's own files/exports, so what runs is what would be published — and a
 missing entry there fails here rather than at a user's install.
 

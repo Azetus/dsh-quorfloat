@@ -172,4 +172,6 @@ npm run build:local
 
 该命令构建宿主插件、面板前端和当前机器的 debug 悬浮窗，不生成发布 tgz。宿主产物位于 `lib/`，前端产物位于 `quorfloat/frontend/dist/`，悬浮窗位于 `quorfloat/target/debug/dsh-quorfloat`（Windows 为 `dsh-quorfloat.exe`）。也可分别使用 `build:plugin`、`build:frontend`、`build:sidecar`；其中 `build:sidecar` 会先构建前端，再编译悬浮窗。
 
+`npm run dev` 默认先构建宿主插件、面板前端和当前机器的 debug 悬浮窗，再启动隔离的 DSH；`--release` 改用 release 悬浮窗，`--no-build` 跳过三者并直接使用已有二进制。它没有热重载，改代码后需要重启。
+
 发布版本取自根目录 `package.json` 与 `quorfloat/Cargo.toml`，两处版本号必须一致，否则发布构建会在编译前拒绝继续。

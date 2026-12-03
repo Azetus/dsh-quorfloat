@@ -109,8 +109,9 @@ npm run dev -- --empty-workspaces       # 零工作区首启；默认工作区�
 `scripts/cargo.mjs` 是本地与发布共用的 cargo 构建层；新脚本必须复用它，不要各写一遍。
 **改了前端就必须重建侧车**：前端资源在编译期嵌入侧车二进制，只跑 `build:frontend` 不会更新二进制。
 
-`npm run dev` 只在启动时把侧车复制到 `.dev-home/sidecar/`；改了 Rust 后必须 `cargo build` 并**重启 dev**，
-否则面板仍跑旧副本。判断副本是否更新，可以直接检查二进制里是否还有源码中已删除的字符串。
+`npm run dev` 默认先构建宿主插件、前端和当前 Rust profile 的侧车，再复制到 `.dev-home/sidecar/` 并启动；
+`--no-build` 跳过构建并要求所选二进制已存在。它没有热重载，改代码后仍需**重启 dev**；前端嵌入侧车，
+不能只跑 `build:frontend`。判断副本是否更新，可以直接检查二进制里是否还有源码中已删除的字符串。
 
 ## 5. 观测面
 

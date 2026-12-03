@@ -17,6 +17,7 @@ import { SHADOW_ROOM, type Painted } from '../logic/panel'
 import type { Scope } from '../logic/scope'
 import type { Snapshot } from '../logic/state'
 import { observeSummon, type SummonMark } from '../logic/summon'
+import { restoredSentText, submittedComposerText } from '../logic/sent-text'
 import { isBusy, targetWorkspace } from '../logic/view-text'
 import { ConversationPage } from './conversation/ConversationPage'
 import { Footer } from './footer/Footer'
@@ -120,17 +121,24 @@ export function App({ state }: AppProps) {
   const flight = useFlight(panelRef, state, onPanelShown)
 
   // The refusal recovery rule: the composer clears on send, and when the shell later
-  // refuses, the words come back — only into an empty input, and only when it is not the
-  // one being typed into.
+  // refuses, the words come back only into an empty input. Focus is deliberately not a
+  // gate: Enter leaves the box focused, and that is exactly where the words are needed.
   useEffect(() => {
     const outcome = state.delivery.prompt.state
     const sent = lastSent.current
     if (outcome === 'failed' && sent !== null && !sent.restored) {
       const input = inputRef.current
-      if (draft.current === '' && (input?.value ?? '') === '') {
-        draft.current = sent.text
+      const restored = restoredSentText(input?.value ?? '', draft.current, sent.text)
+      if (restored !== null) {
+        draft.current = restored
         sent.restored = true
-        if (input !== null && document.activeElement !== input) input.value = sent.text
+        if (input !== null) {
+          // The box stays focused after Enter. Writing the value through the ref is the
+          // contract of this uncontrolled textarea; skipping it for a focused box is what
+          // left the restored text invisible.
+          input.value = restored
+          input.setSelectionRange(restored.length, restored.length)
+        }
         remeasure()
       }
     }
@@ -142,7 +150,7 @@ export function App({ state }: AppProps) {
 
   const submit = useCallback((): void => {
     const input = inputRef.current
-    const text = (input?.value ?? draft.current).trim()
+    const text = submittedComposerText(input?.value ?? '', draft.current).trim()
     if (text === '') {
       input?.focus()
       return
@@ -151,8 +159,8 @@ export function App({ state }: AppProps) {
       void api.cancel()
       return
     }
-    void api.submit(text, workspaceChoice)
     lastSent.current = { text, restored: false }
+    void api.submit(text, workspaceChoice)
     draft.current = ''
     if (input !== null) input.value = ''
     onComposerGrow()

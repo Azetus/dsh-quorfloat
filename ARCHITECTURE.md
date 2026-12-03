@@ -531,8 +531,9 @@ patch 整体替换 `config`，未知字段报错而不是静默取默认值。
 
 ### 7.5 开发隔离
 
-`npm run dev` 把偏好、pin、窗口状态与 marker 指向 `.dev-home/`，避免一次开发运行污染开发者真实的
-`~/.dsh-quorfloat/`。开发 URL 由 `DSH_QUORFLOAT_DEV_URL` 指定时，WebView 只允许加载同一文档。
+`npm run dev` 默认先构建宿主、前端与当前 Rust profile 的侧车，再把偏好、pin、窗口状态与 marker 指向
+`.dev-home/`，避免一次开发运行污染开发者真实的 `~/.dsh-quorfloat/`；`--no-build` 跳过构建。开发 URL
+由 `DSH_QUORFLOAT_DEV_URL` 指定时，WebView 只允许加载同一文档。
 
 ## 8. 界面契约
 
