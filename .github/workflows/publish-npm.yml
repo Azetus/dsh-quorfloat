@@ -149,7 +149,7 @@ jobs:
             ls -la .release-assets >&2
             exit 1
           fi
-          gh release upload "$TAG" "${files[@]}" --clobber
+          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
   stage:
     name: Stage npm packages for approval
